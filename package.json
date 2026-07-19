@@ -1,0 +1,28 @@
+{
+  "name": "b20-airdrop-cli",
+  "version": "1.0.0",
+  "description": "CLI to airdrop B20 / ERC-20 tokens on Base. You supply your private key and Alchemy API key.",
+  "type": "module",
+  "bin": {
+    "b20-airdrop": "./bin/airdrop.mjs"
+  },
+  "scripts": {
+    "start": "node bin/airdrop.mjs",
+    "airdrop": "node bin/airdrop.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "base",
+    "b20",
+    "erc20",
+    "airdrop",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "viem": "^2.55.2"
+  }
+}

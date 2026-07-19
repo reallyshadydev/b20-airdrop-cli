@@ -1,0 +1,36 @@
+#!/bin/bash
+# One-command launcher: requires a filled-in .env
+set -e
+cd "$(dirname "$0")"
+
+if ! command -v node >/dev/null 2>&1; then
+  if [ -x /opt/homebrew/bin/node ]; then
+    export PATH="/opt/homebrew/bin:$PATH"
+  elif [ -x /usr/local/bin/node ]; then
+    export PATH="/usr/local/bin:$PATH"
+  elif [ -s "$HOME/.nvm/nvm.sh" ]; then
+    # shellcheck disable=SC1091
+    . "$HOME/.nvm/nvm.sh"
+  fi
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js not found. Install from https://nodejs.org or: brew install node"
+  exit 1
+fi
+
+if [ ! -f .env ]; then
+  echo ""
+  echo "Missing .env — copy the example and fill ALL fields:"
+  echo "  cp .env.example .env"
+  echo "  # edit .env: PRIVATE_KEY, ALCHEMY_API_KEY, TOKEN_ADDRESS, CSV_PATH, CHUNK_SIZE, CHAIN"
+  echo ""
+  exit 1
+fi
+
+if [ ! -d node_modules/viem ]; then
+  echo "Installing dependencies…"
+  npm install --silent
+fi
+
+exec node bin/airdrop.mjs "$@"

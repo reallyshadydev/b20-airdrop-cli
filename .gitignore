@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.airdrop-config.json
+.airdrop-progress.json
+*.log
+.DS_Store
+.venv/
+wallets*.csv
+*-keys.csv
+airdrop-*-random-*.csv
+airdrop-100k-random.csv
